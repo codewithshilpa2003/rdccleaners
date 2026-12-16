@@ -72,15 +72,17 @@ rdccleaners/
    ```js
    const RDC_CONFIG = {
      businessName: "RDC Cleaners",
-     phoneDisplay: "+1 (000) 000-0000",
-     phoneHref: "+10000000000",
-     whatsappNumber: "10000000000",
-     whatsappDisplay: "+1 (000) 000-0000",
+     phoneDisplay: "+91 7357200433",
+     phoneHref: "+917357200433",
+     whatsappNumber: "917357200433",
+     whatsappDisplay: "+91 7357200433",
      email: "hello@rdccleaners.example",
-     address: "123 Service Avenue, Suite 100, Your City"
+     address: "Surbhi Hospital, Morna, Sector 35, Noida, Uttar Pradesh 201307",
+     plusCode: "H9H6+PG8, Noida, Uttar Pradesh",
+     mapsUrl: "https://www.google.com/maps/search/?api=1&query=H9H6%2BPG8%2C+Noida%2C+Uttar+Pradesh"
    };
    ```
-2. **Google Maps Embed:** Update the `<iframe>` `src` and `"Open in Maps"` `href` in `contact.html`.
+2. **Google Maps Embed:** Configured in `contact.html` using Plus Code `H9H6+PG8, Noida, Uttar Pradesh` and `RDC_CONFIG.mapsUrl`.
 3. **Testimonials & Social Links:** Replace the placeholder reviews in `index.html` and social URLs in the shared `<footer>` across pages when live links are ready.
 
 ---

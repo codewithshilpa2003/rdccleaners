@@ -17,13 +17,15 @@
    ========================================================================== */
 const RDC_CONFIG = {
   businessName: "RDC Cleaners",
-  phoneDisplay: "+1 (000) 000-0000",
-  phoneHref: "+10000000000",
+  phoneDisplay: "+91 7357200433",
+  phoneHref: "+917357200433",
   // Digits only with country code (no '+' or spaces) for wa.me links
-  whatsappNumber: "10000000000",
-  whatsappDisplay: "+1 (000) 000-0000",
+  whatsappNumber: "917357200433",
+  whatsappDisplay: "+91 7357200433",
   email: "hello@rdccleaners.example",
-  address: "123 Service Avenue, Suite 100, Your City"
+  address: "Surbhi Hospital, Morna, Sector 35, Noida, Uttar Pradesh 201307",
+  plusCode: "H9H6+PG8, Noida, Uttar Pradesh",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=H9H6%2BPG8%2C+Noida%2C+Uttar+Pradesh"
 };
 
 /* Detailed service metadata (used by Home modal & Booking summary) */
@@ -178,6 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyConfigDetails();
   initStickyHeader();
   initMobileMenu();
+  initHeroSlider();
   initServiceFilters();
   initGalleryFilters();
   initServiceModal();
@@ -214,6 +217,7 @@ function applyConfigDetails() {
   setText("contactWhatsappText", RDC_CONFIG.whatsappDisplay);
   setHref("contactEmailLink", `mailto:${RDC_CONFIG.email}`);
   setText("contactEmailText", RDC_CONFIG.email);
+  setHref("contactAddressLink", RDC_CONFIG.mapsUrl);
   setText("contactAddressText", RDC_CONFIG.address);
 
   setHref("footerPhoneLink", `tel:${RDC_CONFIG.phoneHref}`);
@@ -223,11 +227,16 @@ function applyConfigDetails() {
   setHref("footerWhatsappSocial", waHref);
   setHref("footerEmailLink", `mailto:${RDC_CONFIG.email}`);
   setText("footerEmailLink", RDC_CONFIG.email);
+  setHref("footerAddressLink", RDC_CONFIG.mapsUrl);
   setText("footerAddressText", RDC_CONFIG.address);
   setHref("floatingWhatsapp", waHref);
 
   document.querySelectorAll("[data-wa-link]").forEach((el) => {
     el.href = waHref;
+  });
+
+  document.querySelectorAll("[data-maps-link]").forEach((el) => {
+    el.href = RDC_CONFIG.mapsUrl;
   });
 }
 
@@ -242,6 +251,142 @@ function initStickyHeader() {
 
   toggleScrolled();
   window.addEventListener("scroll", toggleScrolled, { passive: true });
+}
+
+/* ==================== HERO SECTION SLIDER ==================== */
+function initHeroSlider() {
+  const slider = document.querySelector(".hero-slider");
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".hero-slider-dot"));
+  const prevBtn = document.getElementById("heroPrevBtn");
+  const nextBtn = document.getElementById("heroNextBtn");
+
+  if (!slider || slides.length < 2) return;
+
+  let current = 0;
+  let timerId = null;
+  let isPaused = false;
+  let touchStartX = 0;
+  const AUTO_MS = 5500;
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const showSlide = (index) => {
+    current = (index + slides.length) % slides.length;
+    slider.classList.toggle("is-promo-active", current === 1);
+    slides.forEach((slide, idx) => {
+      const active = idx === current;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, idx) => {
+      const active = idx === current;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  const stopAuto = () => {
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  };
+
+  const startAuto = () => {
+    stopAuto();
+    if (prefersReducedMotion || isPaused) return;
+    timerId = window.setInterval(() => {
+      showSlide(current + 1);
+    }, AUTO_MS);
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      showSlide(current - 1);
+      startAuto();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      showSlide(current + 1);
+      startAuto();
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const target = Number(dot.dataset.slideTo);
+      if (!Number.isNaN(target)) {
+        showSlide(target);
+        startAuto();
+      }
+    });
+  });
+
+  // Pause auto-advance during hover or keyboard focus inside the hero slider
+  slider.addEventListener("mouseenter", () => {
+    isPaused = true;
+    stopAuto();
+  });
+
+  slider.addEventListener("mouseleave", () => {
+    isPaused = false;
+    startAuto();
+  });
+
+  slider.addEventListener("focusin", () => {
+    isPaused = true;
+    stopAuto();
+  });
+
+  slider.addEventListener("focusout", (e) => {
+    if (!slider.contains(e.relatedTarget)) {
+      isPaused = false;
+      startAuto();
+    }
+  });
+
+  // Touch swipe support on mobile/tablet
+  slider.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+      isPaused = true;
+      stopAuto();
+    },
+    { passive: true }
+  );
+
+  slider.addEventListener(
+    "touchend",
+    (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          showSlide(diff < 0 ? current + 1 : current - 1);
+        }
+      }
+      isPaused = false;
+      startAuto();
+    },
+    { passive: true }
+  );
+
+  // Pause when browser tab is hidden
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAuto();
+    } else {
+      startAuto();
+    }
+  });
+
+  startAuto();
 }
 
 /* ==================== MOBILE HAMBURGER MENU ==================== */
