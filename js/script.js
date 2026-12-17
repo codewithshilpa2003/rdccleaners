@@ -22,7 +22,7 @@ const RDC_CONFIG = {
   // Digits only with country code (no '+' or spaces) for wa.me links
   whatsappNumber: "917357200433",
   whatsappDisplay: "+91 7357200433",
-  email: "rdccleaners3@gmail.com",
+  email: "rudradeepcleaners@gmail.com",
   address: "Surbhi Hospital, Morna, Sector 35, Noida, Uttar Pradesh 201307",
   plusCode: "H9H6+PG8, Noida, Uttar Pradesh",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=H9H6%2BPG8%2C+Noida%2C+Uttar+Pradesh"
