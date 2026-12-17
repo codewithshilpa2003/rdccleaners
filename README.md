@@ -76,7 +76,7 @@ rdccleaners/
      phoneHref: "+917357200433",
      whatsappNumber: "917357200433",
      whatsappDisplay: "+91 7357200433",
-     email: "hello@rdccleaners.example",
+     email: "rdccleaners3@gmail.com",
      address: "Surbhi Hospital, Morna, Sector 35, Noida, Uttar Pradesh 201307",
      plusCode: "H9H6+PG8, Noida, Uttar Pradesh",
      mapsUrl: "https://www.google.com/maps/search/?api=1&query=H9H6%2BPG8%2C+Noida%2C+Uttar+Pradesh"
